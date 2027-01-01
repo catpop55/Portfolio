@@ -1,433 +1,1140 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Catalin Mihai Pop | Desarrollador de aplicaciones web</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalin Pop — Desarrollador Full Stack</title>
     <meta
       name="description"
-      content="Catalin Mihai Pop, desarrollador de aplicaciones web junior (DAW). Java, PHP, JavaScript, HTML y CSS. Disponible para prácticas y primer empleo."
+      content="Portfolio de Catalin Mihai Pop Petrovan, desarrollador Full Stack en formación (2º DAW). Java, Spring Boot, Angular, MySQL e IA."
     />
-    <meta name="author" content="Catalin Mihai Pop" />
-    <meta name="theme-color" content="#0c1110" />
-    <link rel="canonical" href="https://catpop55.github.io/Portfolio/" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='40' height='40' rx='10' fill='%230c1110'/%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='10' fill='none' stroke='%23b8f36b' stroke-width='2'/%3E%3Cg fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.4 15.5A7 7 0 1 0 19.4 24.5' stroke='%23f1f5f2'/%3E%3Cpath d='M24.5 28V12h3.5a4.5 4.5 0 0 1 0 9h-3.5' stroke='%23b8f36b'/%3E%3C/g%3E%3C/svg%3E"
-    />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_ES" />
+    <meta name="theme-color" content="#05060a" />
     <meta
       property="og:title"
-      content="Catalin Mihai Pop | Desarrollador de aplicaciones web"
+      content="Catalin Pop — Desarrollador Full Stack"
     />
     <meta
       property="og:description"
-      content="Desarrollador web junior (DAW) con Java, PHP y JavaScript. Disponible para prácticas y primer empleo."
+      content="Construyo aplicaciones web completas: del dato a la interfaz."
     />
-    <meta property="og:url" content="https://catpop55.github.io/Portfolio/" />
-    <meta
-      property="og:image"
-      content="https://catpop55.github.io/Portfolio/img/Foto_Portfolio.png"
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
     />
-    <meta name="twitter:card" content="summary" />
-
-    <link rel="stylesheet" href="styles.css" />
-    <script src="script.js" defer></script>
-    <script type="module" src="three-scene.js"></script>
+    <link rel="stylesheet" href="css/styles.css" />
+    <noscript>
+      <style>
+        .preloader,
+        .cursor-dot,
+        .cursor-ring,
+        .scroll-progress {
+          display: none !important;
+        }
+        body {
+          overflow: auto !important;
+        }
+        [data-reveal],
+        .hero__title .char {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .hero__line--accent {
+          transform: none !important;
+        }
+        .meter__bar i {
+          width: 75% !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
-    <canvas class="bg-3d" aria-hidden="true"></canvas>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <header>
-      <div class="container nav">
-        <a
-          class="logo"
-          href="#inicio"
-          aria-label="Catalin Mihai Pop, ir al inicio"
-        >
-          <svg
-            class="logo-mark"
-            viewBox="0 0 40 40"
-            width="38"
-            height="38"
-            fill="none"
-            aria-hidden="true"
-          >
-            <rect
-              class="logo-frame"
-              x="1.5"
-              y="1.5"
-              width="37"
-              height="37"
-              rx="10"
-            />
-            <path class="logo-c" d="M19.4 15.5A7 7 0 1 0 19.4 24.5" />
-            <path class="logo-p" d="M24.5 28V12h3.5a4.5 4.5 0 0 1 0 9h-3.5" />
-          </svg>
-          <span class="logo-text">
-            Catalin Pop
-            <small>Desarrollador web</small>
-          </span>
-        </a>
-        <nav id="menu" aria-label="Navegación principal">
-          <a href="#sobre-mi">Sobre mí</a>
-          <a href="#tecnologias">Tecnologías</a>
-          <a href="#formacion">Formación</a>
-          <a href="#proyectos">Proyectos</a>
-          <a href="#contacto">Contacto</a>
-        </nav>
-        <div class="nav-actions">
-          <button
-            class="theme-toggle"
-            type="button"
-            aria-label="Cambiar a tema claro"
-            aria-pressed="false"
-          >
-            ☼
-          </button>
-          <button
-            class="menu-toggle"
-            type="button"
-            aria-label="Abrir menú"
-            aria-expanded="false"
-            aria-controls="menu"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader__inner">
+        <div class="preloader__monogram">
+          CP
+          <span>.</span>
+        </div>
+        <div class="preloader__bar"><i></i></div>
+        <div class="preloader__meta">
+          <span>Construyendo experiencia</span>
+          <span class="preloader__count">0%</span>
         </div>
       </div>
-      <div class="scroll-progress" aria-hidden="true"></div>
+    </div>
+
+    <!-- Cursor -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- WebGL background -->
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="bg-fallback" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="nav" id="nav">
+      <a href="#hero" class="nav__logo" aria-label="Ir al inicio">
+        <span class="nav__logo-mark">CP</span>
+        <span class="nav__logo-text">Catalin&nbsp;Pop</span>
+      </a>
+      <nav class="nav__links" aria-label="Navegación principal">
+        <a href="#about" data-nav>Sobre mí</a>
+        <a href="#skills" data-nav>Stack</a>
+        <a href="#projects" data-nav>Proyectos</a>
+        <a href="#journey" data-nav>Trayectoria</a>
+        <a href="#contact" data-nav>Contacto</a>
+      </nav>
+      <a href="#contact" class="btn btn--ghost nav__cta">
+        Hablemos
+        <span class="btn__arrow">↗</span>
+      </a>
+      <button
+        type="button"
+        class="nav__burger"
+        id="burger"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+      </button>
     </header>
 
-    <main id="contenido">
-      <section class="container hero" id="inicio">
-        <div>
-          <span class="eyebrow">
-            Desarrollador de aplicaciones web · Junior
-          </span>
-          <h1>Catalin Mihai Pop Petrovan</h1>
-          <p class="hero-role">
-            Desarrollo aplicaciones web con
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">Sobre mí</a>
+      <a href="#skills">Stack</a>
+      <a href="#projects">Proyectos</a>
+      <a href="#journey">Trayectoria</a>
+      <a href="#contact">Contacto</a>
+    </div>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="hero">
+        <div class="hero__grid" aria-hidden="true"></div>
+
+        <div class="hero__content">
+          <div class="hero__eyebrow" data-reveal>
+            <span class="status-dot"></span>
+            <span>Disponible para nuevas oportunidades</span>
+          </div>
+
+          <h1 class="hero__title" aria-label="Catalin Pop">
+            <span class="hero__line" data-split>Catalin</span>
+            <span class="hero__line hero__line--accent">Pop</span>
+          </h1>
+
+          <p class="hero__role" data-reveal>
+            <span class="hero__role-line"></span>
+            Desarrollador Full&nbsp;Stack · 2º DAW
+          </p>
+
+          <p class="hero__lead" data-reveal>
+            Diseño y construyo aplicaciones web completas —del dato a la
+            interfaz— con
             <strong>Java</strong>
             ,
-            <strong>PHP</strong>
+            <strong>Spring&nbsp;Boot</strong>
+            ,
+            <strong>Angular</strong>
             y
-            <strong>JavaScript</strong>
-            .
+            <strong>MySQL</strong>
+            . Convierto ideas complejas en productos que se sienten simples.
           </p>
-          <p class="hero-copy">
-            Estudiante de 2.º curso de Desarrollo de Aplicaciones Web (CFGS).
-            Busco unas prácticas o un primer empleo donde aportar, trabajar en
-            equipo y seguir creciendo como desarrollador.
-          </p>
-          <div class="actions">
-            <a class="button primary" href="#contacto">Contactar</a>
-            <a class="button secondary" href="#proyectos">Ver proyectos</a>
-            <a
-              class="button secondary"
-              href="https://github.com/catpop55"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-              <span aria-hidden="true">↗</span>
+
+          <div class="hero__actions" data-reveal>
+            <a href="#projects" class="btn btn--primary magnetic">
+              <span>Ver proyectos</span>
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost magnetic">Hablemos</a>
+            <a href="assets/Catalin-Pop-CV.pdf" class="btn btn--text" download>
+              Descargar CV
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 3v12M6 11l6 6 6-6M5 21h14" />
+              </svg>
             </a>
           </div>
+
+          <ul class="hero__stats" data-reveal>
+            <li>
+              <strong data-count="6">0</strong>
+              <span>proyectos</span>
+            </li>
+            <li>
+              <strong data-count="10">0</strong>
+              <span>tecnologías</span>
+            </li>
+            <li>
+              <strong data-count="3">0</strong>
+              <span>idiomas</span>
+            </li>
+          </ul>
         </div>
-        <div class="hero-visual">
-          <figure class="hero-card">
-            <img
-              class="profile-image"
-              src="img/Foto_Portfolio.png"
-              alt="Retrato de Catalin Mihai Pop"
-              width="600"
-              height="470"
-              fetchpriority="high"
-            />
-            <figcaption class="profile-caption">
-              <span class="availability">
-                Disponible para prácticas y primer empleo
-              </span>
-              <span class="profile-role">Desarrollo web · DAW</span>
-            </figcaption>
-          </figure>
+
+        <div class="hero__scroll" aria-hidden="true">
+          <span>scroll</span>
+          <i></i>
+        </div>
+
+        <div class="hero__side" aria-hidden="true">FULL STACK · 2026</div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>JAVA</span>
+          <i>✦</i>
+          <span>SPRING BOOT</span>
+          <i>✦</i>
+          <span>ANGULAR</span>
+          <i>✦</i>
+          <span>MYSQL</span>
+          <i>✦</i>
+          <span>PHP</span>
+          <i>✦</i>
+          <span>JAVASCRIPT</span>
+          <i>✦</i>
+          <span>DOCKER</span>
+          <i>✦</i>
+          <span>GIT</span>
+          <i>✦</i>
+          <span>LINUX</span>
+          <i>✦</i>
+          <span>INTELIGENCIA ARTIFICIAL</span>
+          <i>✦</i>
+          <span>JAVA</span>
+          <i>✦</i>
+          <span>SPRING BOOT</span>
+          <i>✦</i>
+          <span>ANGULAR</span>
+          <i>✦</i>
+          <span>MYSQL</span>
+          <i>✦</i>
+          <span>PHP</span>
+          <i>✦</i>
+          <span>JAVASCRIPT</span>
+          <i>✦</i>
+          <span>DOCKER</span>
+          <i>✦</i>
+          <span>GIT</span>
+          <i>✦</i>
+          <span>LINUX</span>
+          <i>✦</i>
+          <span>INTELIGENCIA ARTIFICIAL</span>
+          <i>✦</i>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <section class="section about" id="about">
+        <div class="container">
+          <div class="section__head" data-reveal>
+            <span class="section__index">01</span>
+            <h2 class="section__title">
+              De la línea de producción
+              <br />
+              al
+              <em>código</em>
+              .
+            </h2>
+            <p class="section__kicker">Sobre mí</p>
+          </div>
+
+          <div class="about__grid">
+            <div class="about__visual" data-reveal>
+              <div class="portrait" data-tilt>
+                <div class="portrait__glow" aria-hidden="true"></div>
+                <div class="portrait__frame">
+                  <img
+                    src="assets/portrait.jpg"
+                    alt="Retrato de Catalin Pop"
+                    loading="lazy"
+                    width="900"
+                    height="1194"
+                  />
+                  <div class="portrait__tint" aria-hidden="true"></div>
+                </div>
+                <div class="chip chip--1" data-float>Java</div>
+                <div class="chip chip--2" data-float>Spring</div>
+                <div class="chip chip--3" data-float>Angular</div>
+                <div class="chip chip--4" data-float>MySQL</div>
+                <div class="portrait__badge">
+                  <span class="status-dot"></span>
+                  <div>
+                    <strong>2º DAW</strong>
+                    <small>En curso · 2026</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="about__text">
+              <p class="about__lead" data-reveal>
+                Mi recorrido no empezó frente a una pantalla. Pasé por el sector
+                industrial y textil —
+                <strong>Catotex</strong>
+                ,
+                <strong>Zebra&nbsp;Textil</strong>
+                y
+                <strong>Joumma&nbsp;Bags</strong>
+                —, donde aprendí algo que no se enseña en un aula: constancia,
+                precisión y responsabilidad.
+              </p>
+              <p data-reveal>
+                Hoy aplico esa misma disciplina al desarrollo de software.
+                Cursando el segundo año de
+                <strong>Desarrollo de Aplicaciones Web</strong>
+                , construyo proyectos full&nbsp;stack de principio a fin: modelo
+                los datos, levanto la API, diseño la interfaz y cuido el
+                detalle.
+              </p>
+              <p data-reveal>
+                Me interesa especialmente la intersección entre
+                <strong>backend, datos e inteligencia artificial</strong>
+                . Mi proyecto final es un asistente de moda con IA que aprende
+                del armario y del estilo de cada persona.
+              </p>
+
+              <div class="about__facts" data-reveal>
+                <div class="fact">
+                  <span class="fact__label">Ubicación</span>
+                  <span class="fact__value">España</span>
+                </div>
+                <div class="fact">
+                  <span class="fact__label">Idiomas</span>
+                  <span class="fact__value">ES · RO · EN</span>
+                </div>
+                <div class="fact">
+                  <span class="fact__label">Enfoque</span>
+                  <span class="fact__value">Full Stack + IA</span>
+                </div>
+              </div>
+
+              <div class="about__signature" data-reveal>
+                <span>Catalin Mihai Pop Petrovan</span>
+                <a
+                  href="https://github.com/catpop55"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  github.com/catpop55 ↗
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="container reveal" id="sobre-mi">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">01 / Sobre mí</span>
-            <h2>Perfil profesional</h2>
+      <!-- SKILLS -->
+      <section class="section skills" id="skills">
+        <div class="container">
+          <div class="section__head section__head--center" data-reveal>
+            <span class="section__index">02</span>
+            <h2 class="section__title">
+              Mi
+              <em>stack</em>
+              técnico
+            </h2>
+            <p class="section__kicker">Herramientas con las que construyo</p>
+          </div>
+
+          <div class="skills__layout">
+            <div
+              class="skills__tabs"
+              data-reveal
+              role="tablist"
+              aria-label="Categorías de habilidades"
+            >
+              <button
+                type="button"
+                class="skill-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-skill="frontend"
+              >
+                <span class="skill-tab__num">01</span>
+                <span class="skill-tab__label">Frontend</span>
+                <span class="skill-tab__arrow">→</span>
+              </button>
+              <button
+                type="button"
+                class="skill-tab"
+                role="tab"
+                aria-selected="false"
+                data-skill="backend"
+              >
+                <span class="skill-tab__num">02</span>
+                <span class="skill-tab__label">Backend</span>
+                <span class="skill-tab__arrow">→</span>
+              </button>
+              <button
+                type="button"
+                class="skill-tab"
+                role="tab"
+                aria-selected="false"
+                data-skill="data"
+              >
+                <span class="skill-tab__num">03</span>
+                <span class="skill-tab__label">Datos</span>
+                <span class="skill-tab__arrow">→</span>
+              </button>
+              <button
+                type="button"
+                class="skill-tab"
+                role="tab"
+                aria-selected="false"
+                data-skill="devops"
+              >
+                <span class="skill-tab__num">04</span>
+                <span class="skill-tab__label">DevOps &amp; tools</span>
+                <span class="skill-tab__arrow">→</span>
+              </button>
+              <button
+                type="button"
+                class="skill-tab"
+                role="tab"
+                aria-selected="false"
+                data-skill="ai"
+              >
+                <span class="skill-tab__num">05</span>
+                <span class="skill-tab__label">IA &amp; automatización</span>
+                <span class="skill-tab__arrow">→</span>
+              </button>
+            </div>
+
+            <div class="skills__panel" data-reveal>
+              <div class="skill-panel is-active" data-panel="frontend">
+                <h3>Interfaces que se sienten vivas</h3>
+                <p>
+                  Construyo experiencias responsive, accesibles y cuidadas al
+                  píxel, con animaciones que suman en lugar de distraer.
+                </p>
+                <ul class="tags">
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                  <li>JavaScript ES6+</li>
+                  <li>Angular</li>
+                  <li>Responsive</li>
+                  <li>UI / UX</li>
+                  <li>Animación web</li>
+                </ul>
+              </div>
+              <div class="skill-panel" data-panel="backend">
+                <h3>Lógica sólida, APIs limpias</h3>
+                <p>
+                  Modelo el dominio, diseño endpoints REST y aplico programación
+                  orientada a objetos con validación y gestión de errores.
+                </p>
+                <ul class="tags">
+                  <li>Java</li>
+                  <li>Spring Boot</li>
+                  <li>PHP</li>
+                  <li>APIs REST</li>
+                  <li>POO</li>
+                  <li>Validación</li>
+                  <li>Maven</li>
+                </ul>
+              </div>
+              <div class="skill-panel" data-panel="data">
+                <h3>Datos bien estructurados</h3>
+                <p>
+                  Diseño bases de datos relacionales normalizadas, consultas
+                  eficientes y relaciones coherentes que sostienen el producto.
+                </p>
+                <ul class="tags">
+                  <li>MySQL</li>
+                  <li>SQL</li>
+                  <li>phpMyAdmin</li>
+                  <li>Modelado</li>
+                  <li>Normalización</li>
+                  <li>Vistas</li>
+                  <li>Modelio</li>
+                </ul>
+              </div>
+              <div class="skill-panel" data-panel="devops">
+                <h3>Del local al despliegue</h3>
+                <p>
+                  Trabajo con control de versiones, contenedores y entornos
+                  reproducibles; depuro leyendo logs y no adivinando.
+                </p>
+                <ul class="tags">
+                  <li>Git</li>
+                  <li>GitHub</li>
+                  <li>Docker</li>
+                  <li>Postman</li>
+                  <li>Linux</li>
+                  <li>VS Code</li>
+                  <li>Eclipse</li>
+                </ul>
+              </div>
+              <div class="skill-panel" data-panel="ai">
+                <h3>IA como multiplicador</h3>
+                <p>
+                  Integro modelos de lenguaje en flujos reales: clasificación,
+                  generación de documentación y automatización de tareas.
+                </p>
+                <ul class="tags">
+                  <li>OpenAI API</li>
+                  <li>Prompt engineering</li>
+                  <li>Automatización</li>
+                  <li>Clasificación</li>
+                  <li>Documentación</li>
+                </ul>
+              </div>
+
+              <div class="skills__meters">
+                <div class="meter" data-level="88">
+                  <div class="meter__top">
+                    <span>Java</span>
+                    <span>avanzado</span>
+                  </div>
+                  <div class="meter__bar"><i></i></div>
+                </div>
+                <div class="meter" data-level="82">
+                  <div class="meter__top">
+                    <span>MySQL</span>
+                    <span>avanzado</span>
+                  </div>
+                  <div class="meter__bar"><i></i></div>
+                </div>
+                <div class="meter" data-level="80">
+                  <div class="meter__top">
+                    <span>JavaScript</span>
+                    <span>avanzado</span>
+                  </div>
+                  <div class="meter__bar"><i></i></div>
+                </div>
+                <div class="meter" data-level="74">
+                  <div class="meter__top">
+                    <span>Spring Boot</span>
+                    <span>intermedio</span>
+                  </div>
+                  <div class="meter__bar"><i></i></div>
+                </div>
+                <div class="meter" data-level="72">
+                  <div class="meter__top">
+                    <span>Angular</span>
+                    <span>intermedio</span>
+                  </div>
+                  <div class="meter__bar"><i></i></div>
+                </div>
+                <div class="meter" data-level="68">
+                  <div class="meter__top">
+                    <span>Docker</span>
+                    <span>intermedio</span>
+                  </div>
+                  <div class="meter__bar"><i></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="orbit" data-reveal aria-hidden="true">
+            <div class="orbit__ring orbit__ring--1"></div>
+            <div class="orbit__ring orbit__ring--2"></div>
+            <div class="orbit__ring orbit__ring--3"></div>
+            <div class="orbit__core">CP</div>
+            <span class="orbit__item" style="--i: 0">Java</span>
+            <span class="orbit__item" style="--i: 1">Angular</span>
+            <span class="orbit__item" style="--i: 2">MySQL</span>
+            <span class="orbit__item" style="--i: 3">Spring</span>
+            <span class="orbit__item" style="--i: 4">Docker</span>
+            <span class="orbit__item" style="--i: 5">Git</span>
+            <span class="orbit__item" style="--i: 6">PHP</span>
+            <span class="orbit__item" style="--i: 7">IA</span>
           </div>
         </div>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>
-              Soy estudiante de 2.º curso de Desarrollo de Aplicaciones Web y
-              trabajo con Java, PHP, HTML, CSS y JavaScript, usando Git y GitHub
-              para organizar mis proyectos. Mi proyecto intermodular es
-              Outfitario, una aplicación web de moda pensada para el móvil: el
-              usuario fotografía su ropa, la app guarda su armario digital y le
-              propone outfits completos según la ocasión, la época del año y sus
-              gustos, explicando el motivo de cada combinación. Lo construyo con
-              una API REST en Java y Spring Boot, una base de datos MySQL y un
-              frontend en Angular, y es el proyecto con el que más estoy
-              aprendiendo sobre seguridad, bases de datos y diseño de
-              aplicaciones reales.
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="section projects" id="projects">
+        <div class="container">
+          <div class="section__head" data-reveal>
+            <span class="section__index">03</span>
+            <h2 class="section__title">
+              Proyectos
+              <em>seleccionados</em>
+            </h2>
+            <p class="section__kicker">Ideas convertidas en producto</p>
+          </div>
+
+          <div class="projects__grid">
+            <article class="project project--featured" data-tilt data-reveal>
+              <div class="project__visual project__visual--ai">
+                <div class="art art--ai" aria-hidden="true">
+                  <svg
+                    class="art__fashion"
+                    viewBox="0 0 120 140"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="dressGrad"
+                        x1="0"
+                        y1="0"
+                        x2="1"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#38e8ff" />
+                        <stop offset="0.55" stop-color="#8b5cf6" />
+                        <stop offset="1" stop-color="#ff4ecd" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M60 28V22C60 16 68 15 68 9C68 4 61 2 58 7"
+                      stroke="url(#dressGrad)"
+                      stroke-width="2.5"
+                    />
+                    <path
+                      d="M60 28L14 54Q10 57 15 57H105Q110 57 106 54Z"
+                      stroke="url(#dressGrad)"
+                      stroke-width="2.5"
+                    />
+                    <path
+                      d="M42 57L48 57Q60 76 72 57L78 57L72 88L97 129Q60 138 23 129L48 88Z"
+                      fill="url(#dressGrad)"
+                      fill-opacity="0.18"
+                      stroke="url(#dressGrad)"
+                      stroke-width="2.5"
+                    />
+                    <path
+                      d="M48 88Q60 94 72 88"
+                      stroke="url(#dressGrad)"
+                      stroke-width="2"
+                      opacity="0.7"
+                    />
+                  </svg>
+                  <div class="art__card art__card--1">
+                    <span>01</span>
+                    <b>Look</b>
+                  </div>
+                  <div class="art__card art__card--2">
+                    <span>02</span>
+                    <b>Fit</b>
+                  </div>
+                  <div class="art__card art__card--3">
+                    <span>03</span>
+                    <b>Style</b>
+                  </div>
+                </div>
+                <span class="project__status">En desarrollo</span>
+              </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <span>Proyecto Final DAW</span>
+                  <span>2026</span>
+                </div>
+                <h3>Outfitario —Asistente de moda con IA</h3>
+                <p>
+                  App que crea un avatar del usuario, digitaliza su armario y
+                  genera outfits personalizados combinando prendas por color,
+                  estilo y ocasión. Aprende de cada elección y detecta lo que
+                  falta en el armario.
+                </p>
+                <ul class="tags">
+                  <li>Angular</li>
+                  <li>Spring Boot</li>
+                  <li>MySQL</li>
+                  <li>OpenAI API</li>
+                </ul>
+                <div class="project__foot">
+                  <span class="project__note">Full Stack · IA · Producto</span>
+                  <a
+                    href="https://github.com/catpop55/Outfitario"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project__link"
+                  >
+                    Ver repositorio ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project" data-tilt data-reveal>
+              <div class="project__visual project__visual--php">
+                <div class="art art--php" aria-hidden="true">
+                  <div class="art__window">
+                    <div class="art__dots">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                    </div>
+                    <div class="art__code">
+                      <span>&lt;?php</span>
+                      <span>include 'header';</span>
+                      <span>render('home');</span>
+                      <span>?&gt;</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <span>Web modular</span>
+                  <span>PHP</span>
+                </div>
+                <h3>Proyecto Final PHP</h3>
+                <p>
+                  Sitio modular con arquitectura de partials, formularios de
+                  registro y contacto con validación, estilos responsive y
+                  estructura escalable.
+                </p>
+                <ul class="tags">
+                  <li>PHP</li>
+                  <li>MySQL</li>
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                </ul>
+                <div class="project__foot">
+                  <span class="project__note">Arquitectura · Backend</span>
+                  <a
+                    href="https://github.com/catpop55/Proyecto_final"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project__link"
+                  >
+                    Ver repositorio ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project" data-tilt data-reveal>
+              <div class="project__visual project__visual--data">
+                <div class="art art--data" aria-hidden="true">
+                  <div class="art__table">
+                    <div class="art__row art__row--head">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                    </div>
+                    <div class="art__row">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                    </div>
+                    <div class="art__row">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                    </div>
+                    <div class="art__row">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                    </div>
+                    <div class="art__row">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                    </div>
+                  </div>
+                  <div class="art__sql">SELECT * FROM ideas;</div>
+                </div>
+              </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <span>Data Lab</span>
+                  <span>SQL</span>
+                </div>
+                <h3>Modelado de bases de datos</h3>
+                <p>
+                  Diseño e implementación de bases de datos relacionales para
+                  dominios reales: empresa, ciclismo, segunda mano e inventario.
+                  Claves, relaciones, vistas y consultas avanzadas.
+                </p>
+                <ul class="tags">
+                  <li>MySQL</li>
+                  <li>SQL</li>
+                  <li>Modelio</li>
+                  <li>phpMyAdmin</li>
+                </ul>
+                <div class="project__foot">
+                  <span class="project__note">Modelado · Consultas</span>
+                  <a
+                    href="https://github.com/catpop55"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project__link"
+                  >
+                    Ver GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project" data-tilt data-reveal>
+              <div class="project__visual project__visual--auto">
+                <div class="art art--auto" aria-hidden="true">
+                  <div class="art__terminal">
+                    <div class="art__term-line">
+                      <em>$</em>
+                      java Automate.java
+                    </div>
+                    <div class="art__term-line art__term-line--ok">
+                      ✓ logs procesados
+                    </div>
+                    <div class="art__term-line art__term-line--ok">
+                      ✓ datos validados
+                    </div>
+                    <div class="art__term-line art__term-line--ai">
+                      ◆ IA · incidencias clasificadas
+                    </div>
+                    <div class="art__term-line art__term-line--dim">
+                      → report generado
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <span>Prácticas DAW</span>
+                  <span>IA</span>
+                </div>
+                <h3>Automatización con IA</h3>
+                <p>
+                  Scripts en Java para procesar logs y validar datos,
+                  integración de la API de OpenAI para clasificar incidencias y
+                  generación automática de documentación técnica.
+                </p>
+                <ul class="tags">
+                  <li>Java</li>
+                  <li>OpenAI API</li>
+                  <li>Docker</li>
+                  <li>Git</li>
+                </ul>
+                <div class="project__foot">
+                  <span class="project__note">Automatización · IA</span>
+                  <a
+                    href="https://github.com/catpop55"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project__link"
+                  >
+                    Ver GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="projects__more" data-reveal>
+            <span>
+              También he construido CRUDs en Java con JDBC, entornos Docker con
+              MySQL y prácticas de despliegue y análisis de logs.
+            </span>
+            <a
+              href="https://github.com/catpop55"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--ghost magnetic"
+            >
+              Todo el código en GitHub ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOURNEY -->
+      <section class="section journey" id="journey">
+        <div class="container">
+          <div class="section__head" data-reveal>
+            <span class="section__index">04</span>
+            <h2 class="section__title">
+              Trayectoria &amp;
+              <em>formación</em>
+            </h2>
+            <p class="section__kicker">Cada etapa, una habilidad</p>
+          </div>
+
+          <div class="journey__grid">
+            <div class="journey__col">
+              <h3 class="journey__label" data-reveal>Experiencia</h3>
+              <div class="timeline">
+                <div class="timeline__item" data-reveal>
+                  <span class="timeline__dot"></span>
+                  <div class="timeline__card">
+                    <div class="timeline__top">
+                      <span class="timeline__tag">2026</span>
+                      <span class="timeline__place">Prácticas DAW</span>
+                    </div>
+                    <h4>Desarrollo web, automatización e IA</h4>
+                    <p>
+                      Java, APIs de IA, Docker, Git y documentación técnica en
+                      un flujo de trabajo profesional. Clasificación de
+                      incidencias, validación de datos y soporte técnico.
+                    </p>
+                  </div>
+                </div>
+                <div class="timeline__item" data-reveal>
+                  <span class="timeline__dot"></span>
+                  <div class="timeline__card">
+                    <div class="timeline__top">
+                      <span class="timeline__tag">Industrial</span>
+                      <span class="timeline__place">Producción</span>
+                    </div>
+                    <h4>Catotex · Zebra Textil · Joumma Bags</h4>
+                    <p>
+                      Experiencia en entornos de producción exigentes. Rigor,
+                      trabajo en equipo y responsabilidad con la calidad y los
+                      plazos.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="journey__col">
+              <h3 class="journey__label" data-reveal>Formación</h3>
+              <div class="timeline">
+                <div class="timeline__item" data-reveal>
+                  <span class="timeline__dot timeline__dot--accent"></span>
+                  <div class="timeline__card">
+                    <div class="timeline__top">
+                      <span class="timeline__tag timeline__tag--accent">
+                        Actualidad
+                      </span>
+                      <span class="timeline__place">Grado Superior</span>
+                    </div>
+                    <h4>Desarrollo de Aplicaciones Web (DAW)</h4>
+                    <p>
+                      Segundo curso. Backend con Java y Spring Boot, bases de
+                      datos MySQL, frontend con Angular y despliegue de
+                      aplicaciones.
+                    </p>
+                  </div>
+                </div>
+                <div class="timeline__item" data-reveal>
+                  <span class="timeline__dot"></span>
+                  <div class="timeline__card">
+                    <div class="timeline__top">
+                      <span class="timeline__tag">Técnico</span>
+                      <span class="timeline__place">Formación profesional</span>
+                    </div>
+                    <h4>Automoción &amp; instalación de placas solares</h4>
+                    <p>
+                      FP Grado Medio en Automoción e instalación de placas
+                      solares. Base técnica, mantenimiento y resolución de
+                      problemas.
+                    </p>
+                  </div>
+                </div>
+                <div class="timeline__item" data-reveal>
+                  <span class="timeline__dot"></span>
+                  <div class="timeline__card">
+                    <div class="timeline__top">
+                      <span class="timeline__tag">Base</span>
+                      <span class="timeline__place">Educación</span>
+                    </div>
+                    <h4>Bachillerato &amp; ESO</h4>
+                    <p>
+                      Formación general con base en matemáticas, tecnología y
+                      comunicación.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="languages" data-reveal>
+            <div class="language">
+              <span class="language__name">Español</span>
+              <span class="language__level">Nativo</span>
+              <div class="language__dots">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+            <div class="language">
+              <span class="language__name">Rumano</span>
+              <span class="language__level">Nativo</span>
+              <div class="language__dots">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+            <div class="language">
+              <span class="language__name">Inglés</span>
+              <span class="language__level">Intermedio</span>
+              <div class="language__dots">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i class="is-off"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section contact" id="contact">
+        <div class="contact__glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="contact__head" data-reveal>
+            <span class="section__index">05</span>
+            <p class="section__kicker">Contacto</p>
+            <h2 class="contact__title">
+              ¿Construimos
+              <br />
+              <em>algo juntos?</em>
+            </h2>
+            <p class="contact__lead">
+              Busco mi primera oportunidad como desarrollador full&nbsp;stack.
+              Si necesitas a alguien con base técnica, hambre de aprender y
+              capacidad de adaptación, hablemos.
             </p>
           </div>
-          <dl class="facts">
-            <div class="fact">
-              <dt>Formación</dt>
-              <dd>CFGS Desarrollo de Aplicaciones Web (2.º curso)</dd>
-            </div>
-            <div class="fact">
-              <dt>Enfoque</dt>
-              <dd>Desarrollo web full stack junior</dd>
-            </div>
-            <div class="fact">
-              <dt>Control de versiones</dt>
-              <dd>Git y GitHub (ramas, PR, Actions)</dd>
-            </div>
-            <div class="fact">
-              <dt>Disponibilidad</dt>
-              <dd>Prácticas o primer empleo</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
 
-      <section id="tecnologias" class="reveal">
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">02 / Tecnologías</span>
-              <h2>Con qué trabajo</h2>
-            </div>
-            <p>Tecnologías que he usado durante mi formación</p>
-          </div>
-          <div class="stack">
-            <article class="stack-group">
-              <h3>Frontend</h3>
-              <ul>
-                <li>HTML5</li>
-                <li>CSS3</li>
-                <li>JavaScript</li>
-                <li>Diseño responsive</li>
-                <li>Accesibilidad web</li>
-              </ul>
-            </article>
-            <article class="stack-group">
-              <h3>Backend</h3>
-              <ul>
-                <li>Java (POO)</li>
-                <li>PHP</li>
-              </ul>
-            </article>
-            <article class="stack-group">
-              <h3>Bases de datos</h3>
-              <ul>
-                <li>Bases de datos relacionales</li>
-                <li>SQL</li>
-              </ul>
-            </article>
-            <article class="stack-group">
-              <h3>Herramientas</h3>
-              <ul>
-                <li>Git</li>
-                <li>GitHub</li>
-                <li>GitHub Actions</li>
-                <li>Pull requests</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
+          <div class="contact__grid">
+            <div class="contact__cta" data-reveal>
+              <a href="mailto:cata_18_55@hotmail.com" class="contact__email">
+                cata_18_55@hotmail.com
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                id="copyEmail"
+                data-email="cata_18_55@hotmail.com"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <rect x="9" y="9" width="12" height="12" rx="2" />
+                  <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                </svg>
+                <span>Copiar email</span>
+              </button>
 
-      <section id="formacion" class="reveal">
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">03 / Formación</span>
-              <h2>Educación y práctica</h2>
-            </div>
-          </div>
-          <div class="timeline">
-            <article class="timeline-item">
-              <span class="timeline-dot"></span>
-              <span class="timeline-date">2.º CURSO · EN CURSO</span>
-              <h3>CFGS Desarrollo de Aplicaciones Web</h3>
-              <p>
-                Desarrollo web full stack, bases de datos, programación
-                orientada a objetos y trabajo en equipo con Git. Actualmente
-                desarrollo el Proyecto Intermodular.
-              </p>
-            </article>
-            <article class="timeline-item">
-              <span class="timeline-dot"></span>
-              <span class="timeline-date">1.er CURSO</span>
-              <h3>Fundamentos de programación y web</h3>
-              <p>
-                Bases de programación, interfaces responsive con HTML y CSS,
-                JavaScript, y primeros proyectos con Java y PHP.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="proyectos" class="reveal">
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">04 / Proyectos</span>
-              <h2>Trabajo realizado</h2>
-            </div>
-            <p>Código abierto en GitHub y documentación técnica</p>
-          </div>
-          <div class="projects">
-            <article class="project">
-              <span class="project-number">01</span>
-              <h3>Outfitario</h3>
-              <p>
-                Aplicación web de moda pensada para el móvil (Proyecto
-                Intermodular). El usuario fotografía su ropa, la app guarda su
-                armario digital y le propone outfits completos según la ocasión,
-                la época del año y sus gustos, explicando el motivo de cada
-                combinación.
-              </p>
-              <div class="tags">
-                <span>Java</span>
-                <span>Spring Boot</span>
-                <span>API REST</span>
-                <span>MySQL</span>
-                <span>Angular</span>
-              </div>
-              <div class="project-links">
+              <div class="contact__links">
                 <a
-                  href="https://github.com/catpop55/Outfitario"
+                  href="https://github.com/catpop55"
                   target="_blank"
                   rel="noopener noreferrer"
+                  class="contact__link"
                 >
-                  Repositorio
-                  <span aria-hidden="true">↗</span>
+                  <span class="contact__link-label">GitHub</span>
+                  <span class="contact__link-value">@catpop55 ↗</span>
                 </a>
-              </div>
-            </article>
-            <article class="project">
-              <span class="project-number">02</span>
-              <h3>Portfolio personal</h3>
-              <p>
-                Sitio web estático, responsive y accesible, con tema
-                claro/oscuro. Desplegado automáticamente en GitHub Pages con
-                GitHub Actions en cada cambio sobre la rama principal.
-              </p>
-              <div class="tags">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-                <span>GitHub Actions</span>
-              </div>
-              <div class="project-links">
                 <a
-                  href="https://github.com/catpop55/Portfolio"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="assets/Catalin-Pop-CV.pdf"
+                  download
+                  class="contact__link"
                 >
-                  Repositorio
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <a href="#inicio">Ver sitio</a>
-              </div>
-            </article>
-            <article class="project">
-              <span class="project-number">03</span>
-              <h3>Análisis de flujos de trabajo</h3>
-              <p>
-                Estudio técnico comparando modelos de flujo de trabajo con Git
-                en equipos de desarrollo, documentado junto con la arquitectura
-                de despliegue del proyecto.
-              </p>
-              <div class="tags">
-                <span>Git</span>
-                <span>Flujo de trabajo</span>
-                <span>Documentación</span>
-              </div>
-              <div class="project-links">
-                <a
-                  href="docs/flujo-de-trabajo.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Leer documento (PDF)
-                  <span aria-hidden="true">↗</span>
+                  <span class="contact__link-label">Currículum</span>
+                  <span class="contact__link-value">Descargar PDF ↓</span>
                 </a>
               </div>
-            </article>
-          </div>
-          <p class="projects-note">
-            Más proyectos en
-            <a
-              href="https://github.com/catpop55?tab=repositories"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              mi perfil de GitHub
-            </a>
-          </p>
-        </div>
-      </section>
+            </div>
 
-      <section class="container contact reveal" id="contacto">
-        <div>
-          <span class="eyebrow">05 / Contacto</span>
-          <h2>Trabajemos juntos</h2>
-          <p>
-            Estoy disponible para realizar prácticas o incorporarme como
-            desarrollador web junior. Quedo a su disposición para ampliar
-            información o concertar una entrevista.
-          </p>
+            <form class="contact__form" id="contactForm" data-reveal>
+              <div class="field">
+                <label for="name">Nombre</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="¿Cómo te llamas?"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="tu@empresa.com"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="message">Mensaje</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="3"
+                  placeholder="Cuéntame qué tienes en mente…"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full magnetic">
+                <span>Enviar mensaje</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+              </button>
+              <p class="form-note">
+                Se abrirá tu cliente de correo con el mensaje preparado.
+              </p>
+            </form>
+          </div>
         </div>
-        <ul class="contact-list">
-          <li>
-            <span>Email</span>
-            <a href="mailto:cata_18_55@hotmail.com">cata_18_55@hotmail.com</a>
-            <button
-              class="copy-email"
-              type="button"
-              data-copy="cata_18_55@hotmail.com"
-            >
-              Copiar
-            </button>
-          </li>
-          <li>
-            <span>GitHub</span>
-            <a
-              href="https://github.com/catpop55"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              github.com/catpop55
-            </a>
-          </li>
-          <!-- TODO: añade tu LinkedIn:
-          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/TU-USUARIO/" target="_blank" rel="noopener noreferrer">linkedin.com/in/TU-USUARIO</a></li> -->
-        </ul>
-        <!-- TODO: cuando tengas el CV, guárdalo como cv/Catalin_Mihai_Pop_CV.pdf y descomenta:
-        <a class="button primary" href="cv/Catalin_Mihai_Pop_CV.pdf" download>Descargar CV (PDF)</a> -->
+
+        <footer class="footer">
+          <div class="footer__left">
+            <span>
+              ©
+              <span id="year">2026</span>
+              Catalin Pop
+            </span>
+            <span class="footer__sep">·</span>
+            <span>Diseñado y programado con intención.</span>
+          </div>
+          <a href="#hero" class="footer__top">Volver arriba ↑</a>
+        </footer>
       </section>
     </main>
 
-    <footer>
-      <div class="container footer-inner">
-        <span>© 2026 Catalin Mihai Pop</span>
-        <span>Desarrollador de aplicaciones web</span>
-      </div>
-    </footer>
+    <script src="js/scene.bundle.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>

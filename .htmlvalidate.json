@@ -1,3 +1,7 @@
 {
-  "extends": ["html-validate:recommended", "html-validate:prettier"]
+  "extends": ["html-validate:recommended", "html-validate:prettier"],
+  "rules": {
+    "no-inline-style": ["error", { "allowedProperties": ["--i"] }],
+    "aria-label-misuse": ["error", { "allowAnyNamable": true }]
+  }
 }
