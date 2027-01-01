@@ -1,0 +1,20 @@
+{
+  "name": "catalin-pop-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio personal de Catalin Mihai Pop Petrovan — desarrollador Full Stack.",
+  "author": "Catalin Mihai Pop Petrovan",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "scripts": {
+    "build": "esbuild src/scene.js --bundle --minify --format=iife --target=es2018 --outfile=js/scene.bundle.js",
+    "watch": "esbuild src/scene.js --bundle --format=iife --target=es2018 --outfile=js/scene.bundle.js --watch",
+    "serve": "python -m http.server 8123"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
